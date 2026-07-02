@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Amax Signup</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='../bootstrap/bootstrap.min.css'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel='stylesheet' type='text/css' media='screen' href='../css/signup.css'>
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+</head>
+
+<body>
+    <div id = "header"></div>
+    <section class="amak-auth row body-px-82px">
+
+        <form id="amak-sign-form" class="amak-sign col-5">
+            <div class="amak-auth-header ">
+                <h2>Đăng ký tài khoản</h2>
+            </div>
+            <div class="name-input row">
+                <div class="form-group col-6">
+                    <input type="text" id="firstname" name="firstname" required placeholder="Nhập họ và đệm">
+                </div>
+                
+                <div class="form-group col-6">
+                    <input type="text" id="lastname" name="lastname" required placeholder="Nhập tên">
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="mobile" name="mobile" required placeholder="Nhập số điện thoại">
+            </div>
+<!--
+            <div class="form-group">
+                <input type="date" name="birthday" id="birthday">
+            </div>
+
+            <div class="form-group">
+  
+                <select id="gender" name="gender">
+                    <option value="nam">Nam</option>
+                    <option value="nữ">Nữ</option>
+                    <option value="khác">Khác</option>
+                </select>
+            </div>
+ -->
+            <div class="form-group">
+                <input type="email" id="email" name="email" required placeholder="Nhập email">
+            </div>
+
+			<div class="form-group">
+                <input type="text" id="username" name="username" required placeholder="Nhập tài khoản">
+                <span id="usernameError" class="error"></span>
+            </div>
+            <div class="form-group password-group">
+                <input type="password" id="password" class="password" name="password" required placeholder="Nhập mật khẩu">
+                <span id="passwordError" class="error"></span>
+                <span class="toggle-pass">
+                	<i class="fa-solid fa-eye"></i>
+                </span>
+            </div>
+            <button type="submit" class="btn-submit">Đăng ký</button>
+        </form>
+        <div class="col-3"></div>
+        <div class="sign-nav col-4">
+            <div class="title">Đăng nhập</div>
+            <div class="desc">Bạn đã có tài khoản, vui lòng ấn đăng nhập tại link bên dưới của chúng tôi. </div>
+            <a href="./signin.html">Đăng nhập</a>
+        </div>
+
+    </section>
+    <div id  = "footer"></div>
+
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../js/popper.min.js"></script>
+    <script src="../bootstrap/bootstrap.min.js"></script>
+    
+    <script src="../js/header.js"></script>
+    <script src="../js/layout.js"></script>
+    <script>
+        $(function () {
+
+            
+            $('.toggle-pass').click(function () {
+
+                let input = $(this).siblings('input');
+                let icon = $(this).find('i');
+
+                if (input.attr('type') === 'password') {
+
+                    input.attr('type', 'text');
+                    icon.removeClass('fa-eye');
+                    icon.addClass('fa-eye-slash');
+
+                } else {
+
+                    input.attr('type', 'password');
+                    icon.removeClass('fa-eye-slash');
+                    icon.addClass('fa-eye');
+
+                }
+
+            });
+
+            function showError(message, id) {
+
+                const errorDiv = document.getElementById(id);
+
+                errorDiv.innerText = message;
+
+                errorDiv.style.display = "block";
+
+            }
+            
+            function hideError(id) {
+
+                const errorDiv = document.getElementById(id);
+
+                errorDiv.innerText = "";
+
+                errorDiv.style.display = "none";
+
+            }
+
+            $('#amak-sign-form').submit(async function (e) {
+
+                e.preventDefault();
+
+                const userDto = {
+
+                    firstname: $('#firstname').val(),
+
+                    lastname: $('#lastname').val(),
+
+                    mobile: $('#mobile').val(),
+
+  //                  birthday: $('#birthday').val(),
+
+  //                  gender: $('#gender').val(),
+
+                    email: $('#email').val(),
+
+                    username: $('#username').val(),
+
+                    password: $('#password').val()
+                };
+
+                try {
+
+                    const response = await fetch("/api/auth/register", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(userDto)
+
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+
+                        alert("Đăng ký thành công");
+
+                        window.location.href = "./signin.html";
+
+                    } else {
+
+                        console.log(result);
+                        if(result.usernameError){
+                        	showError(result.usernameError, "usernameError");
+                        }
+                        
+                        if(result.passwordError){
+                        	showError(result.passwordError, "passwordError");
+                        }
+                        alert("Đăng ký thất bại");
+
+                    }
+
+                } catch (error) {
+
+                    console.error(error);
+
+                }
+
+            });
+        });
+    </script>
+
+</body>
+
+</html>

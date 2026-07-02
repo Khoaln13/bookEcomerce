@@ -1,0 +1,174 @@
+<header class="container-fluid px-auto ">
+        <div class="navbar-custom body-px-82px row ">
+            <a class="navbar-brand col-2 p-0" href="./homepage.html">
+                <img src="../images/logo.png" width="100%" />
+            </a>
+
+           <form action="product-list.html" method="get" class="search-form col-5 position-relative p-0">
+
+			    <input
+			        class="form-control"
+			        name="keyword"
+			        placeholder="Bạn tìm gì hôm nay?">
+			
+			    <button type="submit"
+			            class="search-button position-absolute">
+			        <i class="fa-solid fa-magnifying-glass"></i>
+			    </button>
+			
+			</form>
+
+            <div class="action-group col-4">
+           <!--
+                <div class="action ">
+                    <div class="action-icon position-relative">
+                        <i class="fa-solid fa-heart"></i>
+                        <div class="count position-absolute">
+                            18
+                        </div>
+                    </div>
+                    <div class="action-link">
+                        <a href="">
+                            <span> Sản phẩm Yêu thích</span>
+                        </a>
+                    </div>
+
+                </div>
+             -->   
+                
+                <div class="action ">
+
+                    <div class="action-icon cart-icon position-relative">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <div id = "cart-count" class="count position-absolute">
+                            
+                        </div>
+                    </div>
+                    <div class="action-link">
+                        <a href="./cart.html">
+                           <span>Giỏ hàng</span> 
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="action ">
+                    <div class="action-icon position-relative">
+                        <i class="fa-brands fa-cash-app"></i>
+                    </div>
+                    <div class="action-link">
+                        <a href="./order.html">
+                            <span> Thanh toán </span>
+                        </a>
+                    </div>
+
+            	</div>
+            	<div id = "user-menu"></div>
+            	<!--  
+            	<div class="action ">
+                    <div class="action-icon ">
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+                    <div class="action-link">
+                        <a class="font-weight-bold" href="./signin.html">
+                            Đăng nhập
+                        </a>
+                        <a class="font-weight-bold" href="./signup.html">
+                            Đăng ký
+                        </a>
+                    </div>
+                </div>
+                -->
+            </div>
+        </div>
+    </header>
+    <nav>
+        <ul class="menu body-px-82px">
+            <li class="level0">
+                <a href="../pages/homepage.html"> Trang chủ </a>
+            </li>
+            <li class="level0">
+
+                <a href="">Danh mục sách <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                
+                	<li class="level1">
+                        <a href="../pages/product-list.html">
+                            Tất cả
+                        </a>
+                    </li>
+                    <li class="level1">
+                        <a href="../pages/product-list.html?newprd=true">
+                            Sách mới
+                        </a>
+                    </li>
+                    <li class="level1">
+                        <a href="../pages/product-list.html?categoryName=Tiểu thuyết">
+                            Tiểu thuyết
+                        </a>
+                    </li>
+                    <li class="level1">
+                        <a href="../pages/product-list.html?categoryName=Kỹ năng">
+                            Kỹ năng
+                        </a>
+                    </li>
+                    <li class="level1">
+                        <a href="../pages/product-list.html?categoryName=Light novel">
+                            Light novel
+                        </a>
+                    </li>
+                    <li class="level1">
+                        <a href="../pages/product-list.html?categoryName=Manga - Comic">
+                            Manga - Comic
+                        </a>
+                    </li>
+                    <li class="level1">
+                        <a href="../pages/product-list.html?categoryName=Thiếu nhi">
+                            Thiếu nhi
+                        </a>
+                    </li>
+                    <li class="level1">
+                        <a href="../pages/product-list.html?categoryName=Phụ kiện">
+                            Phụ kiện
+                        </a>
+                    </li>
+                </ul>
+                <!-- end submenu -->
+            </li>
+            <!--  
+            <li class="level0">
+                <a href="">Sách bán chạy</a>
+            </li>
+            -->
+            <li class="level0">
+                <a href="">Blog <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li class="level1">
+                        <a href="">Tin tức</a>
+
+                    </li>
+                    <li class="level1">
+                        <a href="">Thông báo bản quyền</a>
+
+                    </li>
+                    <li class="level1">
+                        <a href="">Review</a>
+                    </li>
+                    <li class="level1">
+                        <a href="">Trò chuyện cùng Amax</a>
+                    </li>
+                    <li class="level1">
+                        <a href="">CTKM</a>
+                    </li>
+                    <!-- end submenu -->
+                </ul>
+            </li>
+            <li class="level0">
+                <a href="">Giới thiệu</a>
+            </li>
+            <li class="level0">
+                <a href="">Liên hệ</a>
+            </li>
+        </ul>
+    </nav>
+    <script src="../js/header.js" defer></script>

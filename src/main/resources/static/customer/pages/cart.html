@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Amax Cart</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+        href="../bootstrap/bootstrap.min.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <link rel="stylesheet"
+        href="../css/cart.css">
+
+    <link rel="stylesheet"
+        href="../css/header.css">
+
+    <link rel="stylesheet"
+        href="../css/footer.css">
+</head>
+
+<body>
+
+    <div id="header"></div>
+
+    <main>
+
+        <div class="d-flex body-px-82px justify-content-between">
+
+            <!-- DANH SÁCH GIỎ HÀNG -->
+            <div class="cart-list"></div>
+
+            <!-- THANH TOÁN -->
+            <div class="payment">
+
+                <h4>Thông tin người mua</h4>
+
+                <form id="checkout-form">
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Họ và tên
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customerName"
+                            class="form-control"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Số điện thoại
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customerPhone"
+                            class="form-control"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Địa chỉ
+                        </label>
+
+                        <textarea
+                            id="customerAddress"
+                            class="form-control"
+                            rows="3"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="customerEmail"
+                            class="form-control">
+                    </div>
+
+                    <hr>
+
+                    <div
+                        class="d-flex justify-content-between">
+
+                        <strong>Tổng tiền:</strong>
+
+                        <strong class="pay-money">
+                            0đ
+                        </strong>
+
+                    </div>
+
+                    <button
+					    id="checkout-btn"
+					    type="submit"
+					    class="payment-btn w-100 mt-3">
+					
+					    Checkout
+					
+					</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../bootstrap/bootstrap.min.js"></script>
+
+    <script src="../js/header.js"></script>
+    <script src="../js/layout.js"></script>
+
+    <script>
+
+
+        let currentCart = null;
+
+        $(document).ready(function () {
+
+            loadCart();
+
+        });
+
+        function formatMoney(number) {
+            return Number(number)
+                .toLocaleString('vi-VN');
+        }
+
+        async function loadCart() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/api/cart`
+                    );
+
+                const res =
+                    await response.json();
+                if(res.isLogined){
+                	$('#customerName').val(res.customerName);
+
+                    $('#customerPhone').val(res.customerMobile);
+
+                    $('#customerEmail').val(res.customerEmail);
+
+                    $('#customerAddress').val(res.customerAddress);
+                }
+                
+
+                currentCart = res.cart;
+                loadCartCount();
+                renderCart(currentCart);
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+            }
+        }
+
+        function renderCart(cart) {
+
+            let html = '';
+
+            if (!cart.items ||
+                cart.items.length === 0) {
+
+                html =
+                    `
+                    <h4>
+                        Giỏ hàng trống
+                    </h4>
+                    `;
+
+            }
+            else {
+
+                cart.items.forEach(item => {
+
+                    html +=
+                        `
+                        <div
+                            class="cart-item position-relative"
+                            data-id="${item.id}">
+
+                            <a href="detail.html?id=${item.id}">
+                                <img
+                                    class="prd-img"
+                                    src="../../../UploadFiles${item.avatar}">
+                            </a>
+
+                            <div class="item-info">
+
+                                <a
+                                    href="product-detail.html?id=${item.id}"
+                                    class="text-decoration-none text-dark">
+
+                                    <div class="prd-name">
+                                        ${item.name}
+                                    </div>
+
+                                </a>
+
+                                <div class="prd-price">
+                                    ${formatMoney(item.price)}đ
+                                </div>
+
+                                    <div class="number">
+
+                                    <button
+                                        type="button"
+                                        class="minus-number-btn">
+                                        -
+                                    </button>
+
+                                    <input
+                                        type="number"
+                                        min="1"
+                                        class="quantity-input"
+                                        value="${item.quantity}">
+
+                                    <button
+                                        type="button"
+                                        class="add-number-btn">
+                                        +
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="clear-btn position-absolute">
+
+                                x
+
+                            </button>
+
+                        </div>
+                    `;
+                });
+            }
+
+            $('.cart-list').html(html);
+
+            $('.pay-money').text(
+                formatMoney(
+                    cart.totalPrice || 0
+                ) + 'đ'
+            );
+        }
+        
+        async function updateQuantity(id, quantity) {
+
+            try {
+
+            	 await fetch(
+                    `/api/cart/update?productId=${id}&quantity=${quantity}`,
+                    {
+                        method: 'PUT'
+                    }
+                );
+
+            	
+                loadCart();
+                
+
+            } catch(error) {
+
+                console.error(error);
+
+            }
+
+        }
+
+        // ==================
+        // TĂNG SỐ LƯỢNG
+        // ==================
+
+        $(document).on(
+				    'click',
+				    '.add-number-btn',
+				    function() {
+				
+				        const cartItem =
+				            $(this).closest('.cart-item');
+				
+				        const id =
+				            cartItem.data('id');
+				
+				        const input =
+				            cartItem.find('.quantity-input');
+				
+				        const quantity =
+				            Number(input.val()) + 1;
+				
+				        updateQuantity(id, quantity);
+				
+				    }
+				);
+
+        // ==================
+        // GIẢM SỐ LƯỢNG
+        // ==================
+
+        $(document).on(
+					    'click',
+					    '.minus-number-btn',
+					    function() {
+					
+					        const cartItem =
+					            $(this).closest('.cart-item');
+					
+					        const id =
+					            cartItem.data('id');
+					
+					        const input =
+					            cartItem.find('.quantity-input');
+					
+					        const quantity =
+					            Number(input.val()) - 1;
+					
+					        if(quantity < 1) {
+					            return;
+					        }
+					
+					        updateQuantity(id, quantity);
+					
+					    }
+					);
+
+     	// ==================
+        // INPUT NUMBER
+        // ==================
+        
+        $(document).on(
+        	    'change',
+        	    '.quantity-input',
+        	    function() {
+
+        	        const cartItem =
+        	            $(this).closest('.cart-item');
+
+        	        const id =
+        	            cartItem.data('id');
+
+        	        let quantity =
+        	            Number($(this).val());
+
+        	        if(quantity < 1) {
+        	            quantity = 1;
+        	            $(this).val(1);
+        	        }
+
+        	        updateQuantity(id, quantity);
+
+        	    }
+        	);
+        // ==================
+        // DELETE ITEM
+        // ==================
+
+        $(document).on(
+            'click',
+            '.clear-btn',
+            async function () {
+
+                const cartItem =
+                    $(this)
+                        .closest('.cart-item');
+
+                const id =
+                    cartItem.data('id');
+
+                const confirmDelete =
+                    confirm(
+                        'Xóa sản phẩm?'
+                    );
+
+                if (!confirmDelete) {
+                    return;
+                }
+
+                try {
+
+                    await fetch(
+                        `/api/cart/delete?productId=${id}`,
+                        {
+                            method: 'GET'
+                        }
+                    );
+
+                    loadCart();  
+
+                }
+                catch (error) {
+
+                    console.error(error);
+
+                }
+
+            }
+        );
+
+        // ==================
+        // CHECKOUT
+        // ==================
+
+        $('#checkout-form').submit(async function (e) {
+
+		    e.preventDefault();
+		
+		    const button = $('#checkout-btn');
+		
+		    // Nếu đang xử lý thì bỏ qua
+		    if (button.prop('disabled')) {
+		        return;
+		    }
+		
+		    button.prop('disabled', true);
+		    button.text('Đang xử lý...');
+		
+		    try {
+		
+		    	const orderData = { 
+		    			customerName: $('#customerName').val(), 
+		    			customerPhone: $('#customerPhone').val(), 
+		    			customerAddress: $('#customerAddress').val(), 
+		    			customerEmail: $('#customerEmail').val(), 
+		    			items: currentCart.items }; 
+		    	const response = await fetch( 
+		    			`/api/cart/checkout?name=${orderData.customerName}&mobile=${orderData.customerPhone}&email=${orderData.customerEmail}&address=${orderData.customerAddress}`, 
+		    					{ method: 'POST', } );
+		
+		        const result = await response.json();
+		
+		        if (result.success) {
+		
+		            await loadCart();
+		
+		            alert("Tạo đơn hàng thành công");
+		
+		        } else {
+		
+		            alert("Tạo đơn hàng thất bại: " + result.message);
+		
+		        }
+		
+		    } catch (error) {
+		
+		        console.error(error);
+		
+		        alert("Có lỗi xảy ra");
+		
+		    } finally {
+		
+		        button.prop('disabled', false);
+		        button.text('Checkout');
+		
+		    }
+		
+		});
+    </script>
+
+</body>
+
+</html>

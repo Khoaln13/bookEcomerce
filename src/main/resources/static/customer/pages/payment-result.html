@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Amax payment result</title>
+
+    <link rel="stylesheet" href="../bootstrap/bootstrap.min.css">
+
+    <style>
+        body{
+            background:#f5f6fa;
+        }
+
+        .payment-card{
+            max-width:600px;
+            margin:80px auto;
+            background:#fff;
+            border-radius:12px;
+            box-shadow:0 5px 20px rgba(0,0,0,.15);
+            padding:40px;
+            text-align:center;
+        }
+
+        .icon{
+            font-size:80px;
+            margin-bottom:20px;
+        }
+
+        .success{
+            color:#28a745;
+        }
+
+        .failed{
+            color:#dc3545;
+        }
+
+        #message{
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        #description{
+            color:#666;
+            margin:20px 0;
+        }
+
+        .info{
+            margin:25px 0;
+            font-size:18px;
+        }
+
+        .btn-area{
+            margin-top:30px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="payment-card">
+
+    <div id="icon" class="icon"></div>
+
+    <div id="message"></div>
+
+    <div id="description"></div>
+
+    <div class="info">
+        Mã đơn hàng:
+        <strong id="orderId"></strong>
+    </div>
+
+    <div class="btn-area">
+<!--  
+        <a id="orderBtn"
+           class="btn btn-primary">
+            Xem đơn hàng
+        </a>
+-->
+        <a href="product-list.html"
+           class="btn btn-outline-secondary ms-2">
+            Tiếp tục mua sắm
+        </a>
+
+    </div>
+
+</div>
+
+<script src="../js/payment-result.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<title>Amax order</title>
+
+<link rel="stylesheet" href="../bootstrap/bootstrap.min.css">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+<link rel="stylesheet" href="../css/homepage.css">
+<link rel="stylesheet" href="../css/order.css">
+<link rel="stylesheet" href="../css/header.css">
+<link rel="stylesheet" href="../css/footer.css">
+
+
+</head>
+
+<body>
+
+<div id="header"></div>
+
+<main class="body-px-82px">
+
+	<div class="order-page">
+
+		<h2 class="page-title">
+			Đơn Hàng Của Tôi
+		</h2>
+
+		<!-- Khách vãng lai -->
+		<div id="lookupSection" class="lookup-box">
+
+			<div class="row">
+
+				<div class="col-md-5">
+					<label>Mã đơn hàng</label>
+					<input
+						type="text"
+						id="orderCode"
+						class="form-control">
+				</div>
+
+				<div class="col-md-5">
+					<label>Số điện thoại</label>
+					<input
+						type="text"
+						id="phone"
+						class="form-control">
+				</div>
+
+				<div class="col-md-2 d-flex align-items-end">
+					<button
+						id="btnLookup"
+						class="btn btn-danger w-100">
+						Tra cứu
+					</button>
+				</div>
+
+			</div>
+
+		</div>
+
+		<div id="orderContainer"></div>
+
+	</div>
+
+</main>
+
+<div id="footer"></div>
+
+<script src="../js/jquery-3.6.0.min.js"></script>
+<script src="../bootstrap/bootstrap.min.js"></script>
+
+<script src="../js/header.js"></script>
+<script src="../js/layout.js"></script>
+
+<script>
+
+let isLogined = false;
+
+function renderOrders(orders){
+
+	if(!orders || orders.length === 0){
+
+		$("#orderContainer").html(
+			'<div class="empty-order">Không có đơn hàng nào</div>'
+		);
+
+		return;
+	}
+
+	let html = "";
+
+	orders.forEach(order => {
+
+		let itemsHtml = "";
+
+		order.products.forEach(item => {
+
+			itemsHtml += `
+				<div class="order-item">
+					<div class = "prd-name">
+						${item.name}
+					</div>
+					
+					<div>
+					x${item.quantity}
+					</div>
+
+					<div>
+						${Number(item.price * item.quantity)
+							.toLocaleString()}đ
+					</div>
+				</div>
+			`;
+		});
+
+		let statusClass =
+			order.orderStatus === "PENDING"
+			? "status-pending"
+			: "status-paid";
+
+		let paymentButton = "";
+
+		if(order.orderStatus === "PENDING"){
+
+			paymentButton = `
+				<div class="order-action">
+					<button
+						class="btn btn-danger"
+						onclick="payOrder(${order.id})">
+						Thanh toán
+					</button>
+				</div>
+			`;
+		}
+
+		html += `
+			<div class="order-card">
+
+				<div class="order-header">
+
+					<div>
+
+						<div class="order-code">
+							Đơn hàng #${order.code}
+						</div>
+
+						<div>
+							Ngày đặt:
+							${order.createDate}
+						</div>
+
+					</div>
+
+					<div class="order-status ${statusClass}">
+						${order.orderStatus}
+					</div>
+
+				</div>
+
+				<div class="order-items">
+					${itemsHtml}
+				</div>
+
+				<div class="order-total">
+					Tổng tiền:
+					${Number(order.total)
+						.toLocaleString()}đ
+				</div>
+
+				${paymentButton}
+
+			</div>
+		`;
+
+	});
+
+	$("#orderContainer").html(html);
+}
+
+async function loadMyOrders(){
+
+	try{
+
+		const response =
+			await fetch("/api/customer-order",
+					{method : "get"});
+
+		if(!response.ok){
+			throw new Error();
+		}
+
+		const data = await response.json();
+		const orders = data.orders;
+			
+
+		renderOrders(orders);
+
+	}catch(e){
+
+		console.log(e);
+
+	}
+}
+
+async function lookupOrder(){
+
+	const orderCode =
+		$("#orderCode").val();
+
+	const phone =
+		$("#phone").val();
+
+	if(!orderCode || !phone){
+
+		alert(
+			"Vui lòng nhập mã đơn hàng và số điện thoại"
+		);
+
+		return;
+	}
+
+	const response =
+		await fetch(
+			"/api/customer-order"
+			+ "?code=" + orderCode
+			+ "&phone=" + phone,
+			{method: "get"}
+		);
+
+	
+	const data = await response.json();
+	const orders = data.orders;
+
+	renderOrders(orders);
+}
+
+async function payOrder(orderId){
+
+	const response = await fetch("/api/payment/vnpay/create",{
+
+	    method:"POST",
+
+	    headers:{
+	        "Content-Type":"application/json"
+	    },
+
+	    body:JSON.stringify({
+
+	        orderId: orderId
+
+	    })
+
+	});
+
+	const data=await response.json();
+	if(data.success){
+		window.location.href=data.paymentUrl;
+	} else{
+		alert(data.message);
+	}
+	
+}
+
+$("#btnLookup").click(function(){
+
+	lookupOrder();
+
+});
+
+$(document).ready(async function(){
+
+	const response =
+        await fetch('/api/auth/me');
+
+    const user = await response.json();
+    
+    isLogined = user.isLogined;
+
+	try{
+
+		if(isLogined){
+
+
+			$("#lookupSection").hide();
+
+			loadMyOrders();
+		}
+
+	}catch(e){
+
+		console.log(e);
+	}
+
+});
+
+</script>
+
+</body>
+</html>

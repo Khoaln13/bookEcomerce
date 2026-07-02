@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Amax Products</title>
+
+
+<link rel="stylesheet" href="../bootstrap/bootstrap.min.css">
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+<link rel="stylesheet" href="../css/homepage.css">
+<link rel="stylesheet" href="../css/header.css">
+<link rel="stylesheet" href="../css/footer.css">
+<link rel="stylesheet" href="../css/product-list.css">
+
+
+</head>
+
+<body>
+
+
+<div id="header"></div>
+
+<main class="body-px-82px">
+
+    <div class="product-page">
+
+        <h2 class="page-title">
+            Danh Sách Sản Phẩm
+        </h2>
+
+        <div class="filter-box">
+
+    <div class="row g-3 align-items-end">
+
+        <div class="col-md-3">
+
+            <label class="form-label">
+                Từ khóa
+            </label>
+
+            <input
+                type="text"
+                id="keyword"
+                class="form-control"
+                placeholder="Nhập từ khóa">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <label class="form-label">
+                Giá từ
+            </label>
+
+            <input
+                type="number"
+                id="fromPrice"
+                class="form-control">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <label class="form-label">
+                Giá đến
+            </label>
+
+            <input
+                type="number"
+                id="toPrice"
+                class="form-control">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <label class="form-label">
+                Sắp xếp theo
+            </label>
+
+            <select
+                id="sortColumn"
+                class="form-select">
+
+                <option value="">
+                    Mặc định
+                </option>
+
+                <option value="price">
+                    Giá
+                </option>
+
+                <option value="createDate">
+                    Thời gian
+                </option>
+
+                <option value="name">
+                    Tên
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-1">
+
+            <label class="form-label">
+                Thứ tự
+            </label>
+
+            <select
+                id="sortDirection"
+                class="form-select">
+
+                <option value="asc">
+                    Tăng
+                </option>
+
+                <option value="desc">
+                    Giảm
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button
+                id="btnSearch"
+                class="btn btn-danger w-100">
+
+                Tìm kiếm
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <div
+            id="productContainer"
+            class="product-grid">
+        </div>
+
+        <div class="pagination-box">
+
+            <button
+                id="btnPrev"
+                class="btn btn-outline-danger">
+                Prev
+            </button>
+
+            <span id="pageInfo">
+                Trang 1
+            </span>
+
+            <button
+                id="btnNext"
+                class="btn btn-outline-danger">
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+<div id="footer"></div>
+
+<script src="../js/jquery-3.6.0.min.js"></script>
+<script src="../bootstrap/bootstrap.min.js"></script>
+
+<script src="../js/header.js"></script>
+<script src="../js/layout.js"></script>
+
+<script>
+
+	const urlParams = new URLSearchParams(window.location.search);
+	const newprd = urlParams.get("newprd") == null ? false : urlParams.get("newprd");
+	const categoryName = urlParams.get("categoryName");
+	const keywordFromUrl = urlParams.get("keyword");
+
+    let currentPage = 0;
+    let totalPages = 0;
+
+    function renderProducts(products){
+
+        let html = "";
+
+        products.forEach(p => {
+
+            html += `
+            <div class="card-prd">
+
+                <div class="prd-img position-relative">
+
+                    <a href="detail.html?id=${p.id}">
+                        <img width="70%" src="/UploadFiles${p.avatar}">
+                    </a>
+                    ${
+                        p.salePrice
+                        ? `
+                        		<div class="discount position-absolute">
+                        Giảm ${(100 - p.salePrice / p.price * 100 ).toFixed(0).toLocaleString()} %
+                        		</div>
+                          `
+                        : ""
+                    }
+                    
+                    <button class="add-cart-btn position-absolute"
+                    		onclick="addToCart(${p.id}, '${p.name}')">
+                        <i class="fa-solid fa-cart-plus"></i>
+                    </button>
+
+                </div>
+
+                <a
+                    href="detail.html?id=${p.id}"
+                    class="prd-desc">
+
+                    ${p.name}
+
+                </a>
+
+                <div class="price">
+
+                ${
+                    p.salePrice
+                    ? `
+                    		
+                            ${p.salePrice.toLocaleString()}đ 
+                            <span>${p.price.toLocaleString()}đ</span>
+                        
+                      `
+                    : `
+                        ${Number(p.price).toLocaleString()}đ
+                      `
+                }
+
+            </div>
+
+            </div>
+            `;
+        });
+
+        $("#productContainer").html(html);
+    }
+
+    async function loadProducts(page = 0){
+
+        const keyword =
+            $("#keyword").val() || "";
+
+        const fromPrice =
+            $("#fromPrice").val() || "";
+
+        const toPrice =
+            $("#toPrice").val() || "";
+        
+        const sortColumn =
+            $("#sortColumn").val();
+
+        const sortDirection =
+            $("#sortDirection").val();
+
+        const params = new URLSearchParams();
+
+        params.append("page", page);
+        params.append("size", 12);
+
+        if (keyword) params.append("keyword", keyword);
+
+        if (newprd !== null && newprd !== undefined) {
+            params.append("newprd", newprd);
+        }
+
+        if (categoryName) {
+            params.append("categoryName", categoryName);
+        }
+
+        if (fromPrice != null) {
+            params.append("fromPrice", fromPrice);
+        }
+
+        if (toPrice != null) {
+            params.append("toPrice", toPrice);
+        }
+
+        if (sortColumn) {
+            params.append("column", sortColumn);
+        }
+
+        if (sortDirection) {
+            params.append("direction", sortDirection);
+        }
+
+        const response = await fetch(
+            `/api/customer-product/products?${params.toString()}`
+        );
+
+        const data =
+            await response.json();
+
+        
+        renderProducts(data.products);
+
+        //renderProducts(products);
+        currentPage = 
+            data.currentPage;
+
+        totalPages = 
+           data.totalPages;
+
+        $("#pageInfo").text(
+            `Trang ${currentPage + 1}/${totalPages}`
+        );
+    }
+
+    $("#btnSearch").click(function(){
+
+        loadProducts(0);
+
+    });
+
+    $("#btnPrev").click(function(){
+
+        if(currentPage > 0){
+
+            loadProducts(
+                currentPage - 1
+            );
+
+        }
+
+    });
+
+    $("#btnNext").click(function(){
+
+        if(currentPage < totalPages - 1){
+
+            loadProducts(
+                currentPage + 1
+            );
+
+        }
+
+    });
+    
+    async function addToCart(productId, name){
+    	
+    	const res =  await fetch(
+                `/api/cart/add?`
+                +`productId=${productId}`
+                +`&addQuantity=1`,
+                {method : "POST"}
+                );
+    	 const data = await res.json();
+    	 if(data.success){
+    		 document.getElementById("cart-count")
+    	        .innerText = data.totalProducts;
+    		 alert("Đã thêm sản phẩm '" + name + "' vào giỏ hàng");
+    	 } else {
+    		 alert("Lỗi: " + data.message);
+    	 }
+    	
+    	
+    }
+    
+
+    $(document).ready(function(){
+    	if(keywordFromUrl){
+            $("#keyword").val(keywordFromUrl);
+        }
+        loadProducts();
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

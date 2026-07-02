@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Amax Signin</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='../bootstrap/bootstrap.min.css'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel='stylesheet' type='text/css' media='screen' href='../css/signup.css'>
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+</head>
+
+<body>
+    <div id = "header"></div>
+    <section class="amak-auth row body-px-82px">
+
+        <form method="POST" action="/login_processing_url" id="amak-sign-form " class="amak-sign col-5">
+            <div class="amak-auth-header ">
+                <h2>Đăng nhập tài khoản</h2>
+            </div>
+
+            <div class="form-group" >
+                <input type="text" id="reg-email" name="username" required placeholder="Nhập tài khoản">
+            </div>
+
+            <div class="form-group password-group">
+
+                <input type="password" id="reg-password" name="password" required placeholder="Nhập mật khẩu">
+                <span class="toggle-pass"></span>
+            </div>
+
+			<input
+			    type="checkbox"
+			    id="remember-me"
+			    name="remember-me">
+			<label for="remember-me">
+			    Ghi nhớ đăng nhập
+			</label>
+            <button type="submit" class="btn-submit">Đăng nhập</button>
+        </form>
+        <div class="col-3"></div>
+        <div class="sign-nav col-4">
+            <div class="title">Đăng ký</div>
+            <div class="desc">Bạn chưa có tài khoản, vui lòng ấn đăng 
+                ý tại link bên dưới của chúng tôi. </div>
+            <a href="./signup.html">Đăng ký</a>
+        </div>
+
+    </section>
+    <div id = footer></div>
+
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../js/popper.min.js"></script>
+    <script src="../bootstrap/bootstrap.min.js"></script>
+    
+    <script src="../js/header.js"></script>
+    <script src="../js/layout.js"></script>
+    <script>
+        $(function () {
+
+            $('.toggle-pass').click(function () {
+                let input = $(this).siblings('input');
+                let type = input.attr('type') === 'password' ? 'text' : 'password';
+                input.attr('type', type);
+            });
+        });
+    </script>
+
+</body>
+
+</html>

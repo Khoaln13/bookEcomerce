@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body {
+    padding: 0;
+    margin: 0;
+    font-family: "Be Vietnam Pro", sans-serif;
+}
+
+
+.main-img .slides {
+
+    padding: 0 10px;
+    margin: 0 0 16px;
+
+}
+
+
+
+.main-img .slide-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.main-img .slide-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.sub-slider-img .slide-img {
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 4px;
+    margin: 4px;
+    overflow: hidden;
+    border-color: #ccc;
+}
+
+.sub-slider-img .slide-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+}
+
+
+
+.sub-slider-img .slide-img.slick-current {
+    border-color: #d0021b;
+}
+
+.prd-sell-info .prd-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ed0808;
+    text-transform: uppercase;
+}
+
+.prd-sell-info .prd-status-code {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.prd-status-code .prd-code,
+.prd-status-code .prd-status {
+    font-size: 14px;
+}
+
+.prd-status-code .prd-status strong {
+    color: #000000;
+}
+
+.prd-status-code .prd-status.in-stock {
+    color: #05b405;
+}
+
+.prd-status-code .prd-status.out-stock {
+    color: red;
+}
+
+.prd-sell-info .prd-type {
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.prd-sell-info .prd-price {
+
+    padding: 25px;
+    margin: 20px;
+    background-color: #f8f9fa;
+    border: 0;
+    border-radius: 10px;
+
+}
+
+.prd-sell-info .discount-price {
+    font-size: 28px;
+    font-weight: bold;
+    margin-right: 15px;
+    color: #ed0808;
+    text-shadow: 2px 1px #d5d3d3;
+    -webkit-text-stroke: 0.5px #ffffff;
+
+}
+
+.prd-sell-info .old-price {
+
+    font-size: 18px;
+    font-weight: 500;
+    color: #898787;
+    text-shadow: none;
+    -webkit-text-stroke: 0 #ffffff;
+    text-decoration: line-through;
+}
+
+.prd-sell-info .prd-save-money {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.prd-sell-info .number {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.prd-sell-info .number .num-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.prd-sell-info .number .number-btn {
+    font-size: 16px;
+    color: #d0021b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #d0021b;
+    border-radius: 5px;
+    background-color: #ffffff;
+    margin-right: 4px;
+}
+
+.prd-sell-info .number .num-display {
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 40px;
+    border: 1px solid #898787;
+    border-radius: 5px;
+    background-color: #ffffff;
+    margin-right: 4px;
+}
+
+.shop-action {
+    display: flex;
+}
+
+.shop-action button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.shop-action button strong {
+    font-size: 18px;
+}
+
+.shop-action .btn-buy {
+    width: 80%;
+    color: #ffffff;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, #8a0718, #ed0808);
+    margin-right: 10px;
+}
+
+.shop-action .add-cart-btn {
+    width: 20%;
+    color: #ed0808;
+    background-color: #ffffff;
+    font-size: 16px;
+    border: 2px solid #ed0808;
+    border-radius: 10px;
+}
+
+.shop-action .add-cart-btn:hover {
+    color: #ffffff;
+    background-color: #ed0808;
+}
+.prd-intro .main-intro p {
+  white-space: pre-line;
+}
+
+.prd-intro {
+  position: relative;
+  margin: 40px auto;
+}
+
+
+.prd-intro .section-title {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  background: #fff;
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color:#d0021b;
+  text-decoration: underline;
+}
+
+
+.prd-intro .content {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 28px 20px 20px;
+}
+
+
+.prd-intro .title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ccc;
+  text-transform: capitalize;
+}
+
+.prd-intro .main-intro {
+  position: relative;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+
+.prd-intro .main-intro.collapsed {
+  max-height: 180px;
+}
+
+.prd-intro .main-intro p {
+  white-space: pre-line;
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 16px;
+}
+
+.prd-intro .main-intro.collapsed::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), #fff);
+}
+
+
+.prd-intro .toggle-btn {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.prd-intro .toggle-btn button {
+  border: 1px solid #ccc;
+  background: #fff;
+  padding: 6px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.prd-intro .toggle-btn button:hover{
+    box-shadow: 1px 1px 2px #d0021b;
+    color:#d0021b;
+}
+
+.main-img{
+    position: relative;
+    overflow: hidden;
+}
+
+.arrow-left{
+    left: 10px;
+}
+
+.arrow-right{
+    right: 10px;
+}
+
+.arrow-btn i{
+    font-size:20px;
+}
+
+.arrow-btn.is-hidden{
+    display:none;
+}
+
+.arrow-btn{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}

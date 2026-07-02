@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Amax Detail</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='../bootstrap/bootstrap.min.css'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../slick/slick.css">
+    <link rel='stylesheet' type='text/css' media='screen' href='../css/detail.css'>
+</head>
+
+<body>
+    <div id = "header"></div>
+    <main>
+        <div class="product-content row body-px-82px">
+            <div class="prd-images col-12 col-md-4 ">
+                <div class="main-img position-relative">
+                    <div class="slides ">
+
+                    </div>
+                    <div class="arrow-btn arrow-left position-absolute">
+                        <i class="fa-solid fa-angle-left"></i>
+                    </div>
+                    <div class="arrow-btn arrow-right position-absolute">
+                        <i class="fa-solid fa-angle-right"></i>
+                    </div>
+                </div>
+                <div class="sub-slider-img ">
+                    <div class="slides position-relative">
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="prd-sell-info col-12 col-md-6">
+                <div class="prd-name">
+
+                </div>
+                <div class="prd-status-code">
+                    <div class="prd-status"><strong>Tình trạng: </strong> </div>
+                    
+                </div>
+                <div class="prd-category"><strong>Thể loại: </strong> </div>
+                <div class="prd-price">
+                    <div class="d-flex align-items-center">
+                        <div id= "sale-price" class="discount-price"></div>
+                        <div id = "price" class="old-price"></div>
+                    </div>
+
+                    <div class="prd-save-money">Tiết kiệm: </div>
+                </div>
+
+                <div class="number">
+                    <div class="num-title">Số lượng</div>
+                    <button type="button" class="number-btn minus-number-btn"><i class="fa-solid fa-minus"></i></button>
+                    <button type="button" class="number-btn add-number-btn"><i class="fa-solid fa-plus"></i></button>
+
+                    <div class="num-display"></div>
+
+                </div>
+                <div class="shop-action">
+ <!--                     
+ 						<button type="submit" class="btn-buy">
+                        <strong>Mua ngay</strong>
+                        <span>Giao tận nơi hoặc lấy tại cửa hàng</span>
+                    </button>
+-->
+                    <button type="button" class="add-cart-btn">
+                        <strong><i class="fa-solid fa-bag-shopping"></i></strong>
+                        <span>Thêm vào giỏ</span>
+                    </button>
+                </div>
+
+
+            </div>
+            <div class="prd-intro col-10">
+                <div class="section-title">Thông tin chi tiết</div>
+                <div class="content">
+                    <div class="title">Giới thiệu: <span class="prd-name"></span></div>
+                    <div class="main-intro">
+                        <p>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+    <div id = footer></div>
+
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../js/popper.min.js"></script>
+    <script src="../bootstrap/bootstrap.min.js"></script>
+    <script type="text/javascript" src="../slick/jquery-1.11.0.min.js"></script>
+    <script type="text/javascript" src="../slick/jquery-migrate-1.2.1.min.js"></script>
+    <script type="text/javascript" src="../slick/slick.min.js"></script>
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+
+	<script src="../js/header.js"></script>
+    <script src = "../js/layout.js"></script>
+    <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get("id");
+    var product;
+    
+    async function loadProduct(id){
+
+        const response = await fetch(
+            `/api/customer-product/product?id=${id}`
+        );
+        
+        const data = await response.json();
+        
+        if(data.success){
+
+            product = data.product;
+            const images = data.productImages;
+
+            renderList(images, '.main-img .slides', newsItemTemplate);
+            renderList(images, '.sub-slider-img .slides', newsItemTemplate);
+
+            $(".prd-sell-info .prd-name").text(product.name);
+
+            $(".prd-category").append(product.categoryName);
+
+            $(".prd-price .discount-price")
+                .text((product.salePrice > 0 ? product.salePrice + "đ" : product.price + "đ") );
+
+            $(".prd-price .old-price")
+                .text((product.salePrice > 0 ? product.price + "đ" : "" ) );
+
+            $(".prd-intro .title .prd-name")
+                .text(product.name);
+
+            $(".prd-intro .main-intro p")
+                .html(product.detailDescription);
+            
+            $(".prd-status-code .prd-status")
+            .toggleClass("in-stock", product.status == true)
+            .toggleClass("out-stock", product.status == false)
+            .append(product.status == true ? "còn hàng" : "hết hàng");
+        
+
+        	$(".prd-save-money").append(product.salePrice > 0 ? 
+        			 (100 - product.salePrice / product.price * 100).toFixed(2) + "%" : "0%");
+        	$(".prd-intro .main-intro p").text(product.detailDescription);
+
+            initSlider();
+        }
+    }
+    
+    function initSlider(){
+
+         $('.main-img .slides').slick({
+             slidesToShow: 1,
+             slidesToScroll: 1,
+             infinite: false,
+             arrows: true,
+             prevArrow: $('.main-img .arrow-left'),
+             nextArrow: $('.main-img .arrow-right'),
+             asNavFor: '.sub-slider-img .slides'
+         });
+
+         
+         $('.sub-slider-img .slides').slick({
+             slidesToShow: 4,
+             slidesToScroll: 1,
+             infinite: false,
+             focusOnSelect: true,
+             arrows: false,
+             asNavFor: '.main-img .slides'
+         });
+        
+    }
+    
+        var addQuantity = 1;//So luong muon them vao gio hang
+        
+        function newsItemTemplate(p) {
+            return `
+            <div class="slide-img">
+        <img width="100%" src="../../../UploadFiles${p.path}">
+        </div>
+    `;
+        }
+
+        function renderList(data, section, renderItem) {
+            let html = '';
+
+            data.forEach(item => {
+                html += renderItem(item);
+            });
+
+            $(section).html(html);
+        }
+
+        loadProduct(id);
+        
+        $(document).ready(function () {
+           
+            $(".number .num-display").text(addQuantity + "");
+
+            $(".number .add-number-btn").on("click", function () {
+            	addQuantity = addQuantity + 1;
+                $(".number .num-display").text(addQuantity + "");
+            });
+
+            $(".number .minus-number-btn").on("click", function () {
+                if (addQuantity > 1) { addQuantity = addQuantity - 1; } else { addQuantity = 1; }
+                $(".number .num-display").text(addQuantity + "");
+            });
+            
+            $(".main-img .slides").on('init reInit afterChange', function (event, slick, currentSlide) {
+                var index = currentSlide ?? 0;
+
+                $('.main-img .arrow-left').toggleClass('is-hidden', index === 0);
+                $('.main-img .arrow-right').toggleClass('is-hidden', index === slick.slideCount - 1);
+            });
+            
+            
+            const $intro = $(".prd-intro .main-intro");
+            const COLLAPSED_HEIGHT = 180;
+
+            
+            $intro.addClass("collapsed");
+            $intro.css("max-height", COLLAPSED_HEIGHT + "px");
+
+            
+            $intro.after(`
+                        <div class="toggle-btn">
+                            <button type="button">Xem thêm <i class="fa-solid fa-chevron-down"></i></button>
+                        </div>
+                        `);
+
+            
+            $(".prd-intro").on("click", ".toggle-btn button", function () {
+                const isCollapsed = $intro.hasClass("collapsed");
+
+                if (isCollapsed) {
+                    $intro
+                        .removeClass("collapsed")
+                        .css("max-height", $intro.prop("scrollHeight") + "px");
+
+                    $(this).html(`Thu gọn <i class="fa-solid fa-chevron-up"></i>`);
+                } else {
+                    $intro
+                        .addClass("collapsed")
+                        .css("max-height", COLLAPSED_HEIGHT + "px");
+
+                    $(this).html(`Xem thêm <i class="fa-solid fa-chevron-down"></i>`);
+                }
+            });
+            
+            $(".add-cart-btn").click(function(){
+            	addToCart(product.id, addQuantity, product.name);
+            });
+            
+        });
+
+        async function addToCart(productId, addQuantity, name){
+        	
+        	const res =  await fetch(
+                    `/api/cart/add?`
+                    +`productId=${productId}`
+                    +`&addQuantity=${addQuantity}`,
+                    {method : "POST"}
+                    );
+        	 const data = await res.json();
+        	 if(data.success == true){
+        		 document.getElementById("cart-count")
+                 .innerText = data.totalProducts;
+        		 alert("Đã thêm sản phẩm '" + name + "' vào giỏ hàng!");
+        	 }else{
+        		 alert("Lỗi: " + data.message);
+        	 }
+        	
+        	
+        }
+        
+
+    </script>
+</body>
+
+</html>
